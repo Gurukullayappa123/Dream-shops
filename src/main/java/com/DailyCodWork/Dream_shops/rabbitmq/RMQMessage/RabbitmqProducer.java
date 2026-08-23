@@ -10,19 +10,20 @@ import org.springframework.stereotype.Service;
 @Service
 public class RabbitmqProducer {
 
-    @Value("${rabbit.exchange.msg.name}")
-    private String exchange;
+	@Value("${rabbit.exchange.msg.name}")
+	private String exchange;
 
-    @Value("${rabbit.key.msg}")
-    private String routingKey;
+	@Value("${rabbit.key.msg}")
+	private String routingKey;
 
-    @Autowired
-    private RabbitTemplate rabbitTemplate;
+	@Autowired
+	private RabbitTemplate rabbitTemplate;
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(RabbitmqProducer.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(RabbitmqProducer.class);
 
-    public void sendMessageRMQ(String message) {
-        LOGGER.info("Sending message -> {}", message);
-        rabbitTemplate.convertAndSend(exchange, routingKey, message);
-    }
+	public void sendMessageRMQ(String message) {
+		LOGGER.info("Sending message -> {}", message);
+		rabbitTemplate.convertAndSend(exchange, routingKey, message);
+	}
+
 }

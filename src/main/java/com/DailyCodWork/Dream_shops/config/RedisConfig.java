@@ -1,6 +1,5 @@
 package com.DailyCodWork.Dream_shops.config;
 
-
 import org.springframework.cache.CacheManager;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,42 +16,34 @@ import java.time.Duration;
 @Configuration
 public class RedisConfig {
 
+	@Bean
+	public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory redisConnectionFactory) {
 
+		RedisTemplate<String, Object> template = new RedisTemplate<>();
 
-    @Bean
-    public RedisTemplate<String,Object> redisTemplate(RedisConnectionFactory redisConnectionFactory){
+		template.setConnectionFactory(redisConnectionFactory);
 
-        RedisTemplate<String,Object> template=new RedisTemplate<>();
+		template.setKeySerializer(new StringRedisSerializer());
+		template.setValueSerializer(new GenericJackson2JsonRedisSerializer());
 
-        template.setConnectionFactory(redisConnectionFactory);
+		template.setHashKeySerializer(new StringRedisSerializer());
+		template.setHashValueSerializer(new GenericJackson2JsonRedisSerializer());
+		template.afterPropertiesSet();
+		return template;
+	}
 
-        template.setKeySerializer(new StringRedisSerializer());
-        template.setValueSerializer(new GenericJackson2JsonRedisSerializer());
+	@Bean
+	public CacheManager cacheManager(RedisConnectionFactory connectionFactory) {
 
-        template.setHashKeySerializer(new StringRedisSerializer());
-        template.setHashValueSerializer(new GenericJackson2JsonRedisSerializer());
-        template.afterPropertiesSet();
-        return template;
-    }
+		RedisCacheConfiguration config = RedisCacheConfiguration.defaultCacheConfig()
+			.entryTtl(Duration.ofMinutes(10))
+			.serializeKeysWith(RedisSerializationContext.SerializationPair.fromSerializer(new StringRedisSerializer()))
+			.serializeValuesWith(RedisSerializationContext.SerializationPair
+				.fromSerializer(new GenericJackson2JsonRedisSerializer()))
+			.disableCachingNullValues();
 
+		return RedisCacheManager.builder(connectionFactory).cacheDefaults(config).build();
 
-    @Bean
-    public CacheManager cacheManager(RedisConnectionFactory connectionFactory){
-
-        RedisCacheConfiguration config =RedisCacheConfiguration.defaultCacheConfig()
-                .entryTtl(Duration.ofMinutes(10))
-                .serializeKeysWith(
-                        RedisSerializationContext.SerializationPair.fromSerializer(new StringRedisSerializer()))
-                .serializeValuesWith(
-                        RedisSerializationContext.SerializationPair.fromSerializer(new GenericJackson2JsonRedisSerializer()))
-                .disableCachingNullValues();
-
-return RedisCacheManager.builder(connectionFactory)
-        .cacheDefaults(config).build();
-
-    }
-
-
-
+	}
 
 }
