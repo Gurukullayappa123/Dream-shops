@@ -11,30 +11,28 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitmqConfigMSG {
 
-    @Value("${rabbit.queue.msg.name}")
-    private String queueName;
+	@Value("${rabbit.queue.msg.name}")
+	private String queueName;
 
-    @Value("${rabbit.exchange.msg.name}")
-    private String exchangeName;
+	@Value("${rabbit.exchange.msg.name}")
+	private String exchangeName;
 
-    @Value("${rabbit.key.msg}")
-    private String routingKey;
+	@Value("${rabbit.key.msg}")
+	private String routingKey;
 
-    @Bean
-    public Queue queue() {
-        return new Queue(queueName, true);
-    }
+	@Bean
+	public Queue queue() {
+		return new Queue(queueName, true);
+	}
 
-    @Bean
-    public TopicExchange exchange() {
-        return new TopicExchange(exchangeName);
-    }
+	@Bean
+	public TopicExchange exchange() {
+		return new TopicExchange(exchangeName);
+	}
 
-    @Bean
-    public Binding bind(Queue queues, TopicExchange exchanges) {
-        return BindingBuilder
-                .bind(queues)
-                .to(exchanges)
-                .with(routingKey);
-    }
+	@Bean
+	public Binding bind(Queue queues, TopicExchange exchanges) {
+		return BindingBuilder.bind(queues).to(exchanges).with(routingKey);
+	}
+
 }

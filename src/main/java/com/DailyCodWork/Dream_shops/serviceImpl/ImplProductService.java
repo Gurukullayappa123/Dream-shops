@@ -22,8 +22,7 @@ public class ImplProductService implements ProductService {
 
 	private final ProductRepository productRepository;
 
-
-    @CachePut(value = CacheNames.PRODUCT, key = "#result.id")
+	@CachePut(value = CacheNames.PRODUCT, key = "#result.id")
 	@Override
 	public ProductDto AddProduct(ProductDto product) {
 
@@ -53,7 +52,7 @@ public class ImplProductService implements ProductService {
 		}
 	}
 
-    @Cacheable(value="products",key="#productId")
+	@Cacheable(value = "products", key = "#productId")
 	@Override
 	public Optional<Product> getProductById(Long productId) {
 
@@ -66,8 +65,9 @@ public class ImplProductService implements ProductService {
 		}
 		return product;
 	}
-    @CachePut(value = CacheNames.PRODUCT, key = "#product.id")
-    @Override
+
+	@CachePut(value = CacheNames.PRODUCT, key = "#product.id")
+	@Override
 	public Product updateProduct(Long productID, Product product) {
 		Optional<Product> existingProduct = productRepository.findById(productID);
 		if (existingProduct.isPresent()) {
@@ -86,7 +86,7 @@ public class ImplProductService implements ProductService {
 
 	}
 
-    @CacheEvict(value= CacheNames.PRODUCT,key="#productID")
+	@CacheEvict(value = CacheNames.PRODUCT, key = "#productID")
 	@Override
 	public void deleteProduct(Long productID) {
 		if (!productRepository.existsById(productID)) {

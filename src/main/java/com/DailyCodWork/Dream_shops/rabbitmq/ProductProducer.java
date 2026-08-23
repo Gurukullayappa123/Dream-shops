@@ -8,11 +8,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class ProductProducer {
 
+	@Value("${rabbitmq.exchange.product.name}")
+	private String EXCHANGE_NAME;
 
-    @Value("${rabbitmq.exchange.product.name}")
-    private String EXCHANGE_NAME;
-    @Value("${rabbitmq.routing_key.product.key}")
-    private String ROUTING_KEY;
+	@Value("${rabbitmq.routing_key.product.key}")
+	private String ROUTING_KEY;
 
 	private final RabbitTemplate rabbitTemplate;
 
@@ -21,7 +21,7 @@ public class ProductProducer {
 	}
 
 	public void sendMessage(Product product) {
-		rabbitTemplate.convertAndSend(EXCHANGE_NAME,ROUTING_KEY, product);
+		rabbitTemplate.convertAndSend(EXCHANGE_NAME, ROUTING_KEY, product);
 		System.out.println("Product sent to RabbitMQ" + product);
 	}
 

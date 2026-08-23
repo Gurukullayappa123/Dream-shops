@@ -14,11 +14,10 @@ public class MessageController {
 	@Autowired
 	private RabbitmqProducer rabbitmqProducer;
 
-
-    @GetMapping("/publish")
-    public ResponseEntity<String> sendMessage(@RequestParam("msg") String msg){
-        rabbitmqProducer.sendMessageRMQ(msg);
-        return ResponseEntity.ok("message sent Successfullyyyyyy");
-    }
+	@GetMapping("/publish")
+	public ResponseEntity<String> sendMessage(@RequestParam("msg") String msg) {
+		rabbitmqProducer.sendMessageRMQ(msg);
+		return ResponseEntity.ok("message sent Successfullyyyyyy");
+	}
 
 }

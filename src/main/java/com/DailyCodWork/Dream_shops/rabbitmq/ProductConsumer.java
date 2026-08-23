@@ -8,12 +8,10 @@ import org.springframework.stereotype.Service;
 @Service
 public class ProductConsumer {
 
-
-
-//
-//    @RabbitListener(queues = "MSG_QUEUE_HI")
-//    public void consume(Product product) {
-//        System.out.println("Received product: " + product);
-//    }
+	//
+	// @RabbitListener(queues = "MSG_QUEUE_HI")
+	// public void consume(Product product) {
+	// System.out.println("Received product: " + product);
+	// }
 
 }
